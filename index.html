@@ -26,10 +26,13 @@
           <button type="button" id="lang-te" data-lang="te" aria-pressed="false">తెలుగు</button>
         </div>
       </div>
-      <div id="garland" class="garland" aria-hidden="true"></div>
-      <div class="sign">
-        <p id="shop-name" class="sign-name">Shivam Jewellers</p>
-        <p id="shop-name-alt" class="sign-alt">శివమ్ జ్యువెలర్స్</p>
+      <div class="hero">
+        <div id="rings" class="rings" aria-hidden="true"></div>
+        <div class="hero-text">
+          <p id="shop-name-alt" class="sign-alt">శివమ్ జ్యువెలర్స్</p>
+          <p id="shop-name" class="sign-name">Shivam Jewellers</p>
+          <p class="hero-line" data-t="heroLine">Live gold and silver rates, straight from the market, every 30 seconds.</p>
+        </div>
       </div>
     </header>
 
@@ -122,5 +125,14 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="rings.js"></script>
 </body>
 </html>

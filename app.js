@@ -16,6 +16,7 @@
   var T = {
     en: {
       title: "Today's Rate",
+      heroLine: "Live gold and silver rates, straight from the market, every 30 seconds.",
       brandSub: "Gold & Silver · {town}",
       loading: "Connecting",
       live: "Live",
@@ -50,6 +51,7 @@
     },
     te: {
       title: "నేటి ధర",
+      heroLine: "బంగారం, వెండి లైవ్ ధరలు, నేరుగా మార్కెట్ నుండి, ప్రతి 30 సెకన్లకు.",
       brandSub: "బంగారం & వెండి · {town}",
       loading: "కనెక్ట్ అవుతోంది",
       live: "లైవ్",
@@ -455,82 +457,7 @@
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
-  // ---------- kasula haram: a gold coin necklace draped across the top ----------
-  var SVGNS = "http://www.w3.org/2000/svg";
-  function svgEl(name, attrs, parent) {
-    var el = document.createElementNS(SVGNS, name);
-    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-    if (parent) parent.appendChild(el);
-    return el;
-  }
-
-  function drawGarland() {
-    var host = $("garland");
-    var W = Math.round(host.clientWidth);
-    var H = Math.round(host.clientHeight);
-    if (!W || !H || host._w === W) return;
-    host._w = W;
-
-    var small = W < 600;
-    var r = small ? 6.5 : 8;            // coin radius
-    var pr = small ? 15 : 19;           // pendant radius
-    var top = 2;
-    var sag = H - (pr * 2 + 12);        // lowest point of the chain (centre)
-    var mid = W / 2;
-    function chainY(x) { var u = (x - mid) / mid; return top + (sag - top) * (1 - u * u); }
-
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, focusable: "false" });
-    var defs = svgEl("defs", {}, svg);
-    var coin = svgEl("radialGradient", { id: "coinG", cx: "38%", cy: "32%", r: "75%" }, defs);
-    [["0", "#fff6d2"], [".35", "#f2d27f"], [".75", "#c8952f"], ["1", "#7d5a1c"]].forEach(function (s) {
-      svgEl("stop", { offset: s[0], "stop-color": s[1] }, coin);
-    });
-    var ruby = svgEl("radialGradient", { id: "rubyG", cx: "40%", cy: "35%", r: "70%" }, defs);
-    [["0", "#ff9aa2"], [".45", "#d01a35"], ["1", "#5e0412"]].forEach(function (s) {
-      svgEl("stop", { offset: s[0], "stop-color": s[1] }, ruby);
-    });
-
-    // the chain
-    var d = "";
-    for (var x = 0; x <= W; x += 4) d += (x ? "L" : "M") + x + " " + chainY(x).toFixed(1) + " ";
-    svgEl("path", { d: d, fill: "none", stroke: "#b8862f", "stroke-width": "1.6", "stroke-linecap": "round" }, svg);
-
-    // coins hung at even spacing along the chain, leaving room for the pendant
-    var gap = r * 2.45, acc = gap / 2, px = 0, py = chainY(0);
-    var g = svgEl("g", {}, svg);
-    for (x = 1; x <= W; x++) {
-      var y = chainY(x);
-      acc += Math.hypot(x - px, y - py);
-      px = x; py = y;
-      if (acc < gap) continue;
-      acc = 0;
-      if (Math.abs(x - mid) < pr + r + 4) continue;
-      svgEl("line", { x1: x, y1: y, x2: x, y2: y + 3, stroke: "#b8862f", "stroke-width": "1.2" }, g);
-      svgEl("circle", { cx: x, cy: y + 3 + r, r: r, fill: "url(#coinG)", stroke: "#6f4f17", "stroke-width": ".6" }, g);
-      svgEl("circle", { cx: x, cy: y + 3 + r, r: r * .55, fill: "none", stroke: "rgba(111,79,23,.55)", "stroke-width": ".6" }, g);
-      svgEl("circle", { cx: x, cy: y - .5, r: 1.6, fill: "#e9c46e" }, g); // bead on the chain
-    }
-
-    // centre pendant: a large Lakshmi coin set with a ruby, with a pearl drop
-    var cy = sag + 5 + pr;
-    svgEl("line", { x1: mid, y1: sag, x2: mid, y2: sag + 5, stroke: "#b8862f", "stroke-width": "1.6" }, svg);
-    svgEl("circle", { cx: mid, cy: cy, r: pr, fill: "url(#coinG)", stroke: "#6f4f17", "stroke-width": ".8" }, svg);
-    svgEl("circle", { cx: mid, cy: cy, r: pr * .74, fill: "none", stroke: "rgba(111,79,23,.6)", "stroke-width": ".8", "stroke-dasharray": "1.5 2" }, svg);
-    svgEl("circle", { cx: mid, cy: cy, r: pr * .38, fill: "url(#rubyG)", stroke: "#f3d891", "stroke-width": "1" }, svg);
-    svgEl("circle", { cx: mid, cy: cy + pr + 5, r: small ? 3.6 : 4.4, fill: "#f6efe2", stroke: "#cdbfa6", "stroke-width": ".6" }, svg);
-
-    host.textContent = "";
-    host.appendChild(svg);
-  }
-
-  var resizeTimer;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(drawGarland, 120);
-  });
-
   // ---------- start ----------
-  drawGarland();
   buildRows();
   setupStatic();
   state.market = loadCache();
