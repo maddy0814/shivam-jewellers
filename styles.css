@@ -22,7 +22,10 @@
 
   /* type */
   --f-display: "Marcellus", "Cormorant Garamond", "Times New Roman", serif;
-  --f-num: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-num: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --gold-foil: linear-gradient(180deg, #fff4cc 0%, #f3d891 30%, #d9a84a 62%, #b07f2c 100%);
+  --silver-foil: linear-gradient(180deg, #ffffff 0%, #e6ebee 35%, #b9c2c8 70%, #8d979e 100%);
+  --gold-edge: linear-gradient(135deg, #8a6a2a, #f3d891 22%, #a97f33 45%, #f6e3a8 70%, #8a6a2a);
   --f-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
 
   /* scale */
@@ -72,37 +75,68 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 6px; }
 
-/* ---------- masthead ---------- */
-.masthead {
+/* ---------- masthead: shop signboard under a kasula haram (gold coin necklace) ---------- */
+.masthead { padding-block: 4px 22px; }
+.topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 8px 20px;
 }
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand img { flex: none; border-radius: 10px; }
-.brand-text { min-width: 0; }
-.brand-name {
+.topbar-note {
   margin: 0;
-  font-family: "Marcellus", serif;
-  font-size: var(--t-lg);
-  letter-spacing: .04em;
-  color: var(--gold-bright);
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-body.lang-te .brand-name { font-family: var(--f-display); font-weight: 700; letter-spacing: 0; }
-.brand-sub {
-  margin: 2px 0 0;
+  min-width: 0;
   font-size: var(--t-xs);
-  letter-spacing: .1em;
+  font-weight: 600;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
 }
-body.lang-te .brand-sub { letter-spacing: .02em; text-transform: none; font-size: var(--t-sm); }
+body.lang-te .topbar-note { letter-spacing: .02em; text-transform: none; font-size: var(--t-sm); }
+
+.garland { height: 96px; margin-top: 6px; }
+.garland svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (min-width: 700px) { .garland { height: 118px; } }
+
+.sign { text-align: center; margin-top: 6px; }
+.sign-name {
+  margin: 0;
+  font-family: "Marcellus", serif;
+  font-size: clamp(1.7rem, 7.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+body.lang-te .sign-name {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: none;
+  font-size: clamp(1.7rem, 7.2vw, 2.7rem);
+  line-height: 1.35;
+}
+.sign-alt {
+  margin: 6px 0 0;
+  font-family: "Noto Serif Telugu", "Marcellus", serif;
+  font-weight: 600;
+  font-size: var(--t-md);
+  color: var(--gold);
+  letter-spacing: .04em;
+}
+body.lang-te .sign-alt { font-family: "Marcellus", serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: var(--t-sm); }
+.sign::after { /* small engraved flourish under the name */
+  content: "";
+  display: block;
+  width: 120px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
 
 .lang {
   flex: none;
@@ -140,14 +174,16 @@ body.lang-te .brand-sub { letter-spacing: .02em; text-transform: none; font-size
   min-width: 0;
   padding: 22px 20px 18px;
   border-radius: var(--radius);
+  border: 1.5px solid transparent;
   background:
-    var(--velvet-grain),
-    radial-gradient(120% 90% at 15% 0%, var(--velvet), var(--velvet-deep) 70%);
-  border: 1px solid var(--line);
+    var(--velvet-grain) padding-box,
+    radial-gradient(120% 90% at 15% 0%, var(--velvet), var(--velvet-deep) 70%) padding-box,
+    var(--gold-edge) border-box;
   box-shadow:
     inset 0 0 0 5px var(--velvet-deep),
     inset 0 0 0 6px var(--line),
-    0 30px 60px -30px rgba(0, 0, 0, .7);
+    0 30px 60px -30px rgba(0, 0, 0, .7),
+    0 0 40px -10px rgba(212, 174, 91, .18);
 }
 @media (min-width: 560px) { .board { padding: 30px 32px 22px; } }
 
@@ -301,15 +337,23 @@ body.lang-te .row-name h2 { font-weight: 600; font-size: 1.15rem; }
 @media (min-width: 600px) { .row-price { justify-content: flex-end; margin: 0; } }
 .price {
   font-family: var(--f-num);
-  font-optical-sizing: auto;
-  font-weight: 600;
+  font-weight: 800;
   font-size: var(--t-price);
   line-height: 1;
   color: var(--gold-bright);
-  letter-spacing: -.01em;
+  letter-spacing: -.02em;
   white-space: nowrap;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .35));
 }
 .row.silver .price { color: var(--silver); }
+/* polished-metal finish on each digit */
+.odo .strip span, .odo .c {
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.row.silver .odo .strip span, .row.silver .odo .c { background-image: var(--silver-foil); }
 .unit { font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
 
 .row-sub {
@@ -333,7 +377,7 @@ body.lang-te .row-name h2 { font-weight: 600; font-size: 1.15rem; }
 /* odometer digits */
 .odo { display: inline-flex; align-items: flex-start; }
 .odo .c { display: inline-block; height: 1.08em; line-height: 1.08em; }
-.odo .c.sym { font-size: .62em; margin-right: .08em; line-height: 1.74em; }
+.odo .c.sym { font-size: .6em; font-weight: 700; margin-right: .12em; height: 1.8em; line-height: 1.8em; }
 .odo .d { display: inline-block; height: 1.08em; overflow: hidden; }
 .odo .strip {
   display: block;
